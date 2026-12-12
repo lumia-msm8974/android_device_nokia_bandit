@@ -52,6 +52,15 @@ MTP is not verified yet.
 Known issues: no USB mass storage, the `twrp` command line client crashes
 after running a command, microSD not tested with a regular card.
 
+3.7.0_9-2 (2026-12-12) only changes the prebuilt kernel. The older kernel
+used a PMIC data register for its average current, but the UEFI keeps the
+battery state of charge there: after some time in TWRP with a nearly full
+battery, a restart with a charger connected could stop at the UEFI battery
+screen for up to 30 minutes. The new kernel keeps the UEFI value (same fix as
+the LineageOS 18.1 build of 2026-12-04, which runs on an RM-937). This image
+has not been booted on a 1520 yet; the Lumia 930 image built the same way
+has.
+
 ## Credits
 
 - [TeamWin](https://github.com/TeamWin) — TWRP.
