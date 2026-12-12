@@ -2,8 +2,8 @@ zImage-dtb: Linux 3.4 kernel for the Nokia Lumia 1520 with the bandit device
 tree appended.
 
 Source: https://github.com/giannoccarol/android_kernel_nokia_msm8974
-Branch: lineage-18.1-bandit, commit 1ff76c9f
+Branch: lineage-18.1-bandit, commit 6090d2ad
 Config: lineage_bandit_defconfig
 Toolchain: arm-linux-androideabi-4.9 (LineageOS 18.1 prebuilts)
 Build: make ARCH=arm CROSS_COMPILE=arm-linux-androideabi- lineage_bandit_defconfig zImage-dtb
-SHA-256: 17310357331374f62cc7c374928e1cf9d65549ff5916783fbd15e4877e221e8c
+SHA-256: 518e49048b842ae88fcb013f7f003961419ed0d0904a6e05e5b791d17c59472a
