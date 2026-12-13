@@ -142,7 +142,7 @@ with it has to be installed by hand. Not tested on a phone yet.
   `android_kernel_oppo_msm8974`, used as the base of this tree and kernel.
 - KorelisLabs, [lumia-1520-mainline](https://github.com/KorelisLabs/lumia-1520-mainline):
   boot chain, hardware map and TrustZone findings for the 1520.
-- Markynose (Mark Buchok), [lumia930-linux](https://github.com/Markynose/lumia930-linux):
+- Markynose (Mark Buchok), lumia930-linux (the repository is no longer online):
   SMP through the stock UEFI parking mailboxes on MSM8974 Lumias, which the
   idle power collapse also uses to resume.
 - imbushuo, [boot-shim](https://github.com/imbushuo/boot-shim).
