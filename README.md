@@ -68,7 +68,7 @@ has.
   the bandit trees are based on.
 - KorelisLabs, [lumia-1520-mainline](https://github.com/KorelisLabs/lumia-1520-mainline)
   — boot chain, TrustZone quirks, framebuffer and firmware research on the 1520.
-- Markynose (Mark Buchok), [lumia930-linux](https://github.com/Markynose/lumia930-linux)
+- Markynose (Mark Buchok), lumia930-linux (the repository is no longer online)
   — SMP through the UEFI mailboxes, touch and graphics on the Lumia 930.
 - imbushuo, [boot-shim](https://github.com/imbushuo/boot-shim).
 - msm8916-mainline, [lk2nd](https://github.com/msm8916-mainline/lk2nd).
