@@ -1,6 +1,16 @@
 # Device tree for the Nokia Lumia 1520 (bandit) — LineageOS 18.1
 
-**Status: bring-up. Builds; never booted.**
+**Status (2026-12-04): released builds run on a real Lumia 1520 (RM-937).** Latest build, install guide and
+the full list of what works: [giannoccarol.github.io/roms/lumia-1520](https://giannoccarol.github.io/roms/lumia-1520/).
+
+| Works on the phone | Not yet |
+|---|---|
+| Display, touch, double tap to wake, capacitive keys with backlight; Wi-Fi, Bluetooth, NFC | No deep sleep on this firmware: standby drains the battery faster than on Windows |
+| SIM, LTE data, SMS, calls with earpiece and microphone (the other side hears the voice a little low) | The voice in videos is low and noisy |
+| GPS with a satellite fix | SELinux is permissive |
+| Both cameras, flash, 4K at 30 fps and 1080p at 60 fps, camera button, hardware video | |
+| Speaker, headset jack detection, sensors, microSD, charging (also Qi wireless) | |
+| Updates from *Settings > System > Updater* | |
 
 | | |
 |---|---|
