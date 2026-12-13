@@ -2,10 +2,57 @@
 <!-- Lumia 1520 (bandit): the loudspeaker amplifier sits on the secondary
      MI2S, not on a WCD9320 output (stock ACDB device 70, SEC_MI2S_RX).
      The "sec-mi2s" backend selects the "<usecase> sec-mi2s" paths of
-     mixer_paths.xml. ACDB IDs keep the MSM8974 defaults, which match the
-     stock calibration (7 handset, 14 speaker, 10 headphones, 4 handset mic,
-     11 speaker mic, 8 headset mic). -->
+     mixer_paths.xml.
+
+     The vendor ACDB files load since their app types are converted
+     (vendor tools/acdb-apptype.py), so every ACDB ID picks real
+     calibration and must name a Nokia device of the same kind (names in
+     property 0x113B8, codec path and channels in 0x113B7 of the ACDB):
+     - loudspeaker: 70 SEC_MI2S_RX, as on Windows and on the 930 (the HAL
+       default 14 is SPKR_PHONE_SPKR_MONO, a codec LINEOUT path);
+     - line outputs: 10, the headphones (the default 77 is a BT mic);
+     - one-channel mics: 4 HANDSET_MIC (handset-mic, DMIC3 here) and
+       11 SPKR_PHONE_MIC (speaker-mic, DMIC4), also for the echo/noise
+       cancelling variants VoIP apps open (106-117 do not exist);
+     - two channels (handset-dmic = DMIC3 + DMIC4, main and back mic): the
+       endfire devices 6 and 13 and SPKR_MIC_STEREO 34 for stereo and
+       video (DMIC2 is silent on the 1520, so the DMIC_1_2 broadside
+       devices do not fit).
+     Untested on a 1520: tried on the 930 only, with its own mics. -->
 <audio_platform_info>
+    <acdb_ids>
+        <device name="SND_DEVICE_OUT_SPEAKER" acdb_id="70"/>
+        <device name="SND_DEVICE_OUT_SPEAKER_REVERSE" acdb_id="70"/>
+        <device name="SND_DEVICE_OUT_VOICE_SPEAKER" acdb_id="70"/>
+        <device name="SND_DEVICE_OUT_LINE" acdb_id="10"/>
+        <device name="SND_DEVICE_OUT_SPEAKER_AND_LINE" acdb_id="10"/>
+        <device name="SND_DEVICE_OUT_VOICE_LINE" acdb_id="10"/>
+
+        <device name="SND_DEVICE_IN_HANDSET_MIC_AEC" acdb_id="4"/>
+        <device name="SND_DEVICE_IN_HANDSET_MIC_NS" acdb_id="4"/>
+        <device name="SND_DEVICE_IN_HANDSET_MIC_AEC_NS" acdb_id="4"/>
+        <device name="SND_DEVICE_IN_VOICE_REC_MIC_NS" acdb_id="4"/>
+        <device name="SND_DEVICE_IN_SPEAKER_MIC_AEC" acdb_id="11"/>
+        <device name="SND_DEVICE_IN_SPEAKER_MIC_NS" acdb_id="11"/>
+        <device name="SND_DEVICE_IN_SPEAKER_MIC_AEC_NS" acdb_id="11"/>
+        <device name="SND_DEVICE_IN_HEADSET_MIC_FLUENCE" acdb_id="8"/>
+
+        <device name="SND_DEVICE_IN_HANDSET_DMIC" acdb_id="6"/>
+        <device name="SND_DEVICE_IN_HANDSET_DMIC_AEC" acdb_id="6"/>
+        <device name="SND_DEVICE_IN_HANDSET_DMIC_NS" acdb_id="6"/>
+        <device name="SND_DEVICE_IN_HANDSET_DMIC_AEC_NS" acdb_id="6"/>
+        <device name="SND_DEVICE_IN_VOICE_DMIC" acdb_id="6"/>
+        <device name="SND_DEVICE_IN_VOICE_REC_DMIC_FLUENCE" acdb_id="6"/>
+        <device name="SND_DEVICE_IN_SPEAKER_DMIC" acdb_id="13"/>
+        <device name="SND_DEVICE_IN_SPEAKER_DMIC_AEC" acdb_id="13"/>
+        <device name="SND_DEVICE_IN_SPEAKER_DMIC_NS" acdb_id="13"/>
+        <device name="SND_DEVICE_IN_SPEAKER_DMIC_AEC_NS" acdb_id="13"/>
+        <device name="SND_DEVICE_IN_VOICE_SPEAKER_DMIC" acdb_id="13"/>
+        <device name="SND_DEVICE_IN_HANDSET_STEREO_DMIC" acdb_id="34"/>
+        <device name="SND_DEVICE_IN_SPEAKER_STEREO_DMIC" acdb_id="34"/>
+        <device name="SND_DEVICE_IN_VOICE_REC_DMIC_STEREO" acdb_id="34"/>
+        <device name="SND_DEVICE_IN_CAMCORDER_MIC" acdb_id="34"/>
+    </acdb_ids>
     <backend_names>
         <device name="SND_DEVICE_OUT_SPEAKER" backend="sec-mi2s"/>
         <device name="SND_DEVICE_OUT_SPEAKER_REVERSE" backend="sec-mi2s"/>

@@ -865,18 +865,20 @@
 
     <!-- Main mic: DMIC3. Measured with speech held as in a call: DMIC3
          about -50 dBFS, DMIC4 -66, DMIC1 -74, DMIC2 silent. The stock
-         calibration name DMIC_1 does not follow the codec numbering. -->
+         calibration name DMIC_1 does not follow the codec numbering.
+         +30 dB (114), as on the 930: at 0 dB speech was far below a normal
+         phone mic and the ACDB calibration never loaded. Untested on a 1520. -->
     <path name="main-mic">
         <ctl name="AIF1_CAP Mixer SLIM TX7" value="1"/>
         <ctl name="SLIM TX7 MUX" value="DEC3" />
         <ctl name="DEC3 MUX" value="DMIC3" />
-        <ctl name="DEC3 Volume" value="84" />
+        <ctl name="DEC3 Volume" value="114" />
     </path>
 
-    <!-- speakerphone mic (SPKR_PHONE_MIC: DMIC4) -->
+    <!-- speakerphone mic (SPKR_PHONE_MIC: DMIC4), +30 dB like the main mic -->
     <path name="anc-mic">
         <ctl name="DEC4 MUX" value="DMIC4" />
-        <ctl name="DEC4 Volume" value="84" />
+        <ctl name="DEC4 Volume" value="114" />
     </path>
 
 
