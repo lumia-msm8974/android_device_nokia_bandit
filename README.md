@@ -145,6 +145,14 @@ with it has to be installed by hand. Not tested on a phone yet.
 - Markynose (Mark Buchok), lumia930-linux (the repository is no longer online):
   SMP through the stock UEFI parking mailboxes on MSM8974 Lumias, which the
   idle power collapse also uses to resume.
+- Dávid Balatoni ([balcsida](https://github.com/balcsida)), from his LineageOS
+  23.2 port for the Lumia 930: the binder and swap changes for a phone short of
+  memory, and the finding about `UACCESS_WITH_MEMCPY`
+  ([kernel](https://github.com/balcsida/android_kernel_nokia_msm8974/tree/lineage-23.2-martini-build),
+  `5c6f15a5`, `be271a64`, `a5544bf7`).
+- Tim Chen, Linux [`d23da150a37c`](https://github.com/torvalds/linux/commit/d23da150a37c):
+  counting the reclaimable objects of the filesystems without locks; Code
+  Aurora Forum: the `BALANCE_ANON_FILE_RECLAIM` option of the kernel.
 - imbushuo, [boot-shim](https://github.com/imbushuo/boot-shim).
 - msm8916-mainline, [lk2nd](https://github.com/msm8916-mainline/lk2nd).
 - René Lergner (HeathCliff), [WPinternals](https://github.com/ReneLergner/WPinternals).
