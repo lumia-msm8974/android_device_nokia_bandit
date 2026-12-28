@@ -10,3 +10,8 @@
 # Init scripts
 /(vendor|system/vendor)/bin/init\.bandit\.wifi\.sh      u:object_r:qti_init_shell_exec:s0
 /(vendor|system/vendor)/bin/init\.bandit\.recovery\.sh  u:object_r:vendor_install_recovery_exec:s0
+/(vendor|system/vendor)/bin/bandit-uim-bootstrap        u:object_r:lumia_uim_bootstrap_exec:s0
+/sys/devices/qpnp-(bms|charger)-[0-9]+/power_supply(/.*)?        u:object_r:sysfs_batteryinfo:s0
+/sys/devices/qpnp-rtc-[0-9]+(/.*)?                               u:object_r:sysfs_rtc:s0
+/sys/devices/f9924000\.i2c/i2c-[0-9]+/[0-9]+-004b/(0dbutton|wake_gesture) u:object_r:sysfs_touchpanel:s0
+/sys/devices/mdp\.0/qcom,mdss_fb_primary\.[0-9]+/leds/lcd-backlight(/.*)? u:object_r:sysfs_leds:s0

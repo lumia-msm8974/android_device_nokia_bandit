@@ -1,0 +1,4 @@
+# init.bandit.wifi.sh: NV and MAC addresses of the phone over the generic files
+allow qti_init_shell firmware_file:file mounton;
+allow qti_init_shell wifi_vendor_data_file:dir create_dir_perms;
+allow qti_init_shell wifi_vendor_data_file:file create_file_perms;

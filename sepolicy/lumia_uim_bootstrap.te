@@ -1,0 +1,7 @@
+# Turns the radio on through QMI when the SIM is ready
+type lumia_uim_bootstrap, domain;
+type lumia_uim_bootstrap_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(lumia_uim_bootstrap)
+qmux_socket(lumia_uim_bootstrap)
+allow lumia_uim_bootstrap self:socket create_socket_perms;
+allowxperm lumia_uim_bootstrap self:socket ioctl msm_sock_ipc_ioctls;
