@@ -1,13 +1,14 @@
 # Device tree for the Nokia Lumia 1520 (bandit) — LineageOS 18.1
 
-**Status (2026-12-04): released builds run on a real Lumia 1520 (RM-937).** Latest build, install guide and
-the full list of what works: [giannoccarol.github.io/roms/lumia-1520](https://giannoccarol.github.io/roms/lumia-1520/).
+**Status (2026-12-28): released builds run on a real Lumia 1520 (RM-937),
+with SELinux enforcing.** Latest build, install guide and the full list of
+what works: [giannoccarol.github.io/roms/lumia-1520](https://giannoccarol.github.io/roms/lumia-1520/).
 
 | Works on the phone | Not yet |
 |---|---|
 | Display, touch, double tap to wake, capacitive keys with backlight; Wi-Fi, Bluetooth, NFC | No deep sleep on this firmware: standby drains the battery faster than on Windows |
 | SIM, LTE data, SMS, calls with earpiece and microphone (the other side hears the voice a little low) | The voice in videos is low and noisy |
-| GPS with a satellite fix | SELinux is permissive |
+| GPS with a satellite fix | |
 | Both cameras, flash, 4K at 30 fps and 1080p at 60 fps, camera button, hardware video | |
 | Speaker, headset jack detection, sensors, microSD, charging (also Qi wireless) | |
 | Updates from *Settings > System > Updater* | |
@@ -87,6 +88,11 @@ kernels use on MSM8974:
   GPU, camera; shutdown at 70 C): they need the kernel that names its zone
   `pa_therm1` (`bandit-thermal-adc`) and do nothing without it. Not tried
   on a 1520.
+- `camera-sensors/`: sensor, focus and exposure libraries of the two camera
+  modules for the OnePlus One camera daemon. The rear sensor is read with
+  10 us lines in preview and video, as on Windows.
+- `sepolicy/`: the build is enforcing. For a permissive boot image from the
+  same policy: `BANDIT_SELINUX_PERMISSIVE=true` in the environment.
 - `overlay/`: values that replace the Oppo ones (no lid, no double tap, no
   LED, no hardware keys, on-screen navigation bar).
 - Device settings: [LumiaParts](https://github.com/lumia-msm8974/android_packages_apps_LumiaParts)
@@ -133,7 +139,17 @@ Magisk stay through `addon.d`, as with a sideload. lk1st ignores the recovery co
 off, choose *Recovery* in the lk1st menu to run it again.
 
 Builds made before this setting never look for updates, so the first build
-with it has to be installed by hand. Not tested on a phone yet.
+with it has to be installed by hand.
+
+## Signing
+
+Without keys of your own the build uses the public test keys. With a
+certificate set in `vendor/lineage-priv/keys` (`PRODUCT_DEFAULT_DEV_CERTIFICATE`)
+the apps are signed with it and the update package stays on the test key
+(`BOARD_OTA_PACKAGE_CERTIFICATE`, needs the `build/make` patch of the manifest
+repository): the Updater and the recovery of the builds up to 2026-12-25 accept
+nothing else. Going from the test keys to private ones keeps the data, checked
+on a 1520 with 206 packages.
 
 ## Credits
 
@@ -150,6 +166,11 @@ with it has to be installed by hand. Not tested on a phone yet.
   memory, and the finding about `UACCESS_WITH_MEMCPY`
   ([kernel](https://github.com/balcsida/android_kernel_nokia_msm8974/tree/lineage-23.2-martini-build),
   `5c6f15a5`, `be271a64`, `a5544bf7`).
+- Gustave Monce ([WOA-Project](https://github.com/WOA-Project)): the Lumia
+  driver reconstructions that gave the amplifier register `0x0d`.
+- sonic011gamer, [Lumia-Drivers](https://github.com/sonic011gamer/Lumia-Drivers):
+  the MSM8974 driver collection used to compare power management, camera and
+  audio with Windows.
 - Tim Chen, Linux [`d23da150a37c`](https://github.com/torvalds/linux/commit/d23da150a37c):
   counting the reclaimable objects of the filesystems without locks; Code
   Aurora Forum: the `BALANCE_ANON_FILE_RECLAIM` option of the kernel.
