@@ -48,8 +48,12 @@ BOARD_KERNEL_IMAGE_NAME := zImage-dtb
 BOARD_KERNEL_SEPARATED_DT := false
 BOARD_KERNEL_PAGESIZE := 2048
 BOARD_KERNEL_CMDLINE := androidboot.hardware=bandit androidboot.bootdevice=msm_sdcc.1 \
-    msm_tz_restricted=1 \
-    androidboot.selinux=permissive
+    msm_tz_restricted=1
+# SELinux is enforcing. BANDIT_SELINUX_PERMISSIVE=true in the environment
+# builds a permissive boot image from the same policy (userdebug and eng only).
+ifeq ($(BANDIT_SELINUX_PERMISSIVE),true)
+BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
+endif
 # Idle power collapse through the Windows Phone firmware (kernel lumia_tzpc):
 # with all the cores collapsed the L2 may go off and the RPM gets the sleep
 # set. Read at boot only; init turns the collapse itself on (power.rc).
@@ -180,7 +184,7 @@ TW_EXTRA_LANGUAGES := true
 TW_INCLUDE_CRYPTO := false
 endif
 
-# SELinux (permissive from the command line during bring-up)
+# SELinux
 include device/qcom/sepolicy-legacy/sepolicy.mk
 BOARD_SEPOLICY_DIRS += \
     $(MSM8974_COMMON_PATH)/sepolicy \
@@ -215,3 +219,7 @@ WIFI_HIDL_UNIFIED_SUPPLICANT_SERVICE_RC_ENTRY := true
 WPA_SUPPLICANT_VERSION           := VER_0_8_X
 
 -include vendor/nokia/bandit/BoardConfigVendor.mk
+
+# The update package stays signed with the public test key: the updater of the
+# builds up to 20261225 accepts nothing else. The apps use the default key.
+BOARD_OTA_PACKAGE_CERTIFICATE := build/make/target/product/security/testkey
