@@ -387,12 +387,11 @@ PRODUCT_PACKAGES += \
     android.hardware.usb@1.0-service.basic
 
 # Vibrator: PM8941 vibration motor (timed_output/vibrator, kernel
-# qcom,vibrator@c000), driven by vibrator.default through the 1.0 HAL.
-# The HAL must only be declared while that device exists: a failing
+# qcom,vibrator@c000). The HAL is in vibrator/.
+# The HAL must only be declared while timed_output/vibrator exists: a failing
 # vibrator HAL blocks system_server in VibratorService.vibratorInit.
 PRODUCT_PACKAGES += \
-    android.hardware.vibrator@1.0-impl \
-    android.hardware.vibrator@1.0-service
+    android.hardware.vibrator-service.bandit
 
 # VNDK
 PRODUCT_COPY_FILES += \

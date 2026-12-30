@@ -7,6 +7,9 @@
 # Touch HAL (capacitive key disabler)
 /(vendor|system/vendor)/bin/hw/vendor\.lineage\.touch@1\.0-service\.bandit    u:object_r:hal_lineage_touch_default_exec:s0
 
+# Vibrator HAL
+/(vendor|system/vendor)/bin/hw/android\.hardware\.vibrator-service\.bandit u:object_r:hal_vibrator_default_exec:s0
+
 # Init scripts
 /(vendor|system/vendor)/bin/init\.bandit\.wifi\.sh      u:object_r:qti_init_shell_exec:s0
 /(vendor|system/vendor)/bin/init\.bandit\.recovery\.sh  u:object_r:vendor_install_recovery_exec:s0

@@ -1,0 +1,17 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// Vibrator HAL for the motor on the vibration output of the PM8941. The rest
+// is in device/oppo/msm8974-common/vibrator.
+cc_binary {
+    name: "android.hardware.vibrator-service.bandit",
+    defaults: ["vibrator_lumia8974_defaults"],
+    relative_install_path: "hw",
+    init_rc: ["android.hardware.vibrator-service.bandit.rc"],
+    vintf_fragments: ["android.hardware.vibrator-service.bandit.xml"],
+    srcs: ["Motor.cpp"],
+    whole_static_libs: ["libvibrator_lumia8974_main"],
+    static_libs: ["libvibrator_lumia8974"],
+}

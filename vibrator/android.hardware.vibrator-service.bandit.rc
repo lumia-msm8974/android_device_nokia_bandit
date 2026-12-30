@@ -1,0 +1,8 @@
+on boot
+    chown system system /sys/class/timed_output/vibrator/vtg_level
+
+service vendor.vibrator-bandit /vendor/bin/hw/android.hardware.vibrator-service.bandit
+    class hal
+    user system
+    group system
+    priority -8

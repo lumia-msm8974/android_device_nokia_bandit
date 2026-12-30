@@ -10,7 +10,7 @@ what works: [giannoccarol.github.io/roms/lumia-1520](https://giannoccarol.github
 | SIM, LTE data, SMS, calls with earpiece and microphone (the other side hears the voice a little low) | The voice in videos is low and noisy |
 | GPS with a satellite fix | |
 | Both cameras, flash, 4K at 30 fps and 1080p at 60 fps, camera button, hardware video | |
-| Speaker, headset jack detection, sensors, microSD, charging (also Qi wireless) | |
+| Speaker, vibration, headset jack detection, sensors, microSD, charging (also Qi wireless) | |
 | Updates from *Settings > System > Updater* | |
 
 | | |
@@ -168,6 +168,9 @@ on a 1520 with 206 packages.
   `5c6f15a5`, `be271a64`, `a5544bf7`).
 - Gustave Monce ([WOA-Project](https://github.com/WOA-Project)): the Lumia
   driver reconstructions that gave the amplifier register `0x0d`.
+- davigamer987, [msm8994-mainline](https://github.com/msm8994-mainline) (OnePlus 2):
+  the vibrator HAL that ours for the Lumia 950 XL started from, and from there
+  `vibrator/` here and in the common tree.
 - sonic011gamer, [Lumia-Drivers](https://github.com/sonic011gamer/Lumia-Drivers):
   the MSM8974 driver collection used to compare power management, camera and
   audio with Windows.
